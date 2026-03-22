@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #ffc0cb;
+      overflow: hidden;
+    }
+
+    /* TIM BAY */
+    .heart {
+      position: fixed;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    /* TITLE */
+    .title {
+      text-align: center;
+      font-size: 30px;
+      font-weight: bold;
+      margin-top: 40px;
+      color: #fff;
+    }
+
+    /* BOX */
+    .box {
+      width: 360px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    /* IMAGE */
+    .left {
+      width: 130px;
+      height: 180px;
+      overflow: hidden;
+      border-radius: 15px;
+    }
+
+    .left img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* RIGHT */
+    .right {
+      flex: 1;
+    }
+
+    .display {
+      height: 45px;
+      background: #ffe6f0;
+      border-radius: 12px;
+      text-align: center;
+      line-height: 45px;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    /* KEYPAD */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .key {
+      height: 60px;
+      border: none;
+      border-radius: 15px;
+      background: #fff0f5;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      font-size: 20px;
+    }
+
+    .key span {
+      font-size: 16px;
+      color: #ff4d88;
+    }
+
+    .key:active {
+      transform: scale(0.9);
+      background: #ffd6e8;
+    }
+
+    /* POPUP */
+    .popup {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 25px;
+      border-radius: 20px;
+      color: #fff;
+      opacity: 0;
+      transition: 0.3s;
+    }
+
+    .popup.show {
+      opacity: 1;
+    }
+
+    .success {
+      background: #ff66a3;
+    }
+
+    .error {
+      background: #999;
+    }
+
+    /* FULL */
+    .full {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* COUNTDOWN */
+    #countdown {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 120px;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 0 25px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+    }
+
+    #countdown::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('anh1.jpg') center/cover no-repeat;
+      filter: blur(6px);
+      transform: scale(1.1);
+      z-index: -2;
+    }
+
+    #countdown::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: -1;
+    }
+
+    /* VIDEO */
+    #videoBox {
+      background: #000;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* FINAL GRID */
+    #final {
+      position: relative;
+      flex-direction: column;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    /* GRID 4 ẢNH */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      z-index: -3;
+    }
+
+    .bg {
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      filter: blur(4px);
+      transform: scale(1.1);
+      animation: zoom 6s ease-in-out infinite alternate;
+    }
+
+    /* overlay từng ảnh */
+    .bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    /* animation zoom */
+    @keyframes zoom {
+      from {
+        transform: scale(1.1);
+      }
+
+      to {
+        transform: scale(1.2);
+      }
+    }
+
+    /* TITLE FINAL */
+    #final h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+      text-shadow:
+        0 0 10px #ff66a3,
+        0 0 30px #ff3385,
+        0 0 50px rgba(0, 0, 0, 0.8);
+    }
+
+    /* TEXT FINAL */
+    .type {
+      white-space: pre-line;
+      font-size: 22px;
+      padding: 20px;
+      max-width: 500px;
+      line-height: 1.6;
+
+      text-shadow:
+        0 0 5px rgba(0, 0, 0, 0.9),
+        0 0 15px rgba(255, 105, 180, 0.7);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="title" id="title">NHẬP PASS ĐI NGƯỜI ĐẸP 💖</div>
+
+  <div class="box" id="login">
+    <div class="left">
+      <img src="anh.jpg">
+    </div>
+
+    <div class="right">
+      <div class="display" id="display"></div>
+
+      <div class="keypad">
+        <button class="key" onclick="press('1')">🎂<span>1</span></button>
+        <button class="key" onclick="press('2')">🎂<span>2</span></button>
+        <button class="key" onclick="press('3')">🎂<span>3</span></button>
+        <button class="key" onclick="press('4')">🎂<span>4</span></button>
+        <button class="key" onclick="press('5')">🎂<span>5</span></button>
+        <button class="key" onclick="press('6')">🎂<span>6</span></button>
+        <button class="key" onclick="press('7')">🎂<span>7</span></button>
+        <button class="key" onclick="press('8')">🎂<span>8</span></button>
+        <button class="key" onclick="press('9')">🎂<span>9</span></button>
+        <button class="key" onclick="submit()">✔</button>
+        <button class="key" onclick="press('0')">🎂<span>0</span></button>
+        <button class="key" onclick="del()">✖</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="popup" class="popup"></div>
+  <div id="countdown" class="full"></div>
+
+  <div id="videoBox" class="full">
+    <video id="video" src="video.mp4"></video>
+  </div>
+
+  <div id="final" class="full">
+
+    <!-- 4 ảnh -->
+    <div class="bg-grid">
+      <div class="bg" style="background-image:url('anh6.jpg')"></div>
+      <div class="bg" style="background-image:url('anh3.jpg')"></div>
+      <div class="bg" style="background-image:url('anh5.jpg')"></div>
+      <div class="bg" style="background-image:url('anh4.jpg')"></div>
+    </div>
+
+    <h1>🎉 Happy Birthday 🎉</h1>
+    <div class="type" id="text"></div>
+
+  </div>
+
+  <script>
+    let pass = "240305";
+    let input = "";
+
+    const display = document.getElementById("display");
+    const popup = document.getElementById("popup");
+    const title = document.getElementById("title");
+    const login = document.getElementById("login");
+    const text = document.getElementById("text");
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key >= "0" && e.key <= "9") press(e.key);
+      if (e.key === "Backspace") del();
+      if (e.key === "Enter") submit();
+    });
+
+    function press(n) {
+      input += n;
+      display.innerText = input;
+    }
+
+    function del() {
+      input = input.slice(0, -1);
+      display.innerText = input;
+    }
+
+    function showPopup(msg, type) {
+      popup.innerText = msg;
+      popup.className = "popup show " + type;
+      setTimeout(() => popup.classList.remove("show"), 1500);
+    }
+
+    function submit() {
+      if (input === pass) {
+        showPopup("Đúng rồi 💖", "success");
+
+        setTimeout(() => {
+          title.style.display = "none";
+          login.style.display = "none";
+          startCountdown();
+        }, 1500);
+
+      } else {
+        showPopup("Sai rồi 😢", "error");
+        input = "";
+        display.innerText = "";
+      }
+    }
+
+    /* TIM BAY */
+    function createHeart() {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 300);
+
+    /* COUNTDOWN */
+    function startCountdown() {
+      let c = document.getElementById("countdown");
+      c.style.display = "flex";
+
+      let num = 3;
+      c.innerText = num;
+
+      let t = setInterval(() => {
+        num--;
+        if (num > 0) {
+          c.innerText = num;
+        } else {
+          clearInterval(t);
+          c.style.display = "none";
+          playVideo();
+        }
+      }, 1000);
+    }
+
+    /* VIDEO */
+    function playVideo() {
+      let vbox = document.getElementById("videoBox");
+      let v = document.getElementById("video");
+
+      vbox.style.display = "flex";
+      v.play();
+
+      v.onended = () => {
+        vbox.style.display = "none";
+        startFinal();
+      }
+    }
+
+    /* FINAL */
+    function startFinal() {
+      let f = document.getElementById("final");
+      f.style.display = "flex";
+
+      let msg = `💖 HPBD Nguyễn Trần Bảo Vy 💖
+
+🎂 SNVV:
+ Lúc nào cũm xinh đẹpp
+ Lunn dui dẻe
+ Gặp nhìu may mắn nìii, có nhìu xiền giàu ú ụ bao toai iii ăn nhìu nhìuu eheheh 
+ và sớm có 1 nữa xứng đánggg hennn... 
+
+🎁 Nào gẹpp nhận quà sau hennn`;
+
+      let i = 0;
+      let t = setInterval(() => {
+        text.innerHTML += msg[i] === "\n" ? "<br>" : msg[i];
+        i++;
+        if (i >= msg.length) clearInterval(t);
+      }, 30);
+    }
+  </script>
+
+</body>
+
+</html>
